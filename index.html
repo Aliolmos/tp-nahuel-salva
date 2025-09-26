@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psicología & Tecnología</title>
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #8B5A2B 0%, #D2B48C 100%);
+            color: #5D4037;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 120px 20px 80px;
+            background: rgba(139, 90, 43, 0.8);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(5px);
+            color: #FFF8E1;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(210, 180, 140, 0.7);
+            margin: 0 auto 25px;
+            display: block;
+            box-shadow: 0 0 25px rgba(210, 180, 140, 0.5);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #FFF8E1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            color: #FFECB3;
+        }
+
+        .education {
+            font-size: 1.1rem;
+            color: #FFECB3;
+            margin-bottom: 25px;
+            background: rgba(121, 85, 72, 0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        section {
+            padding: 60px 30px;
+            margin: 40px auto;
+            max-width: 900px;
+            background: rgba(255, 248, 225, 0.9);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(93, 64, 55, 0.2);
+            border-left: 4px solid #8D6E63;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #5D4037;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: #8D6E63;
+            bottom: -10px;
+            left: 20%;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        li {
+            background: rgba(141, 110, 99, 0.2);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(141, 110, 99, 0.3);
+            color: #5D4037;
+        }
+
+        li:hover {
+            transform: translateY(-5px);
+            background: rgba(141, 110, 99, 0.3);
+            box-shadow: 0 5px 15px rgba(141, 110, 99, 0.2);
+        }
+
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .knowledge-item {
+            background: rgba(255, 248, 225, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 3px solid #8D6E63;
+            color: #5D4037;
+        }
+
+        .knowledge-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 248, 225, 1);
+        }
+
+        .knowledge-item i {
+            font-size: 2.5rem;
+            color: #8D6E63;
+            margin-bottom: 15px;
+        }
+
+        .knowledge-item h3 {
+            margin-bottom: 10px;
+            color: #5D4037;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .future-content {
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #5D4037;
+        }
+
+        .future-content p {
+            margin-bottom: 20px;
+            text-align: left;
+            background: rgba(141, 110, 99, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #8D6E63;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #8D6E63;
+            color: #FFF8E1;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(141, 110, 99, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(141, 110, 99, 0.6);
+            background: #A1887F;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            background: rgba(121, 85, 72, 0.8);
+            border-radius: 20px 20px 0 0;
+            font-size: 0.9rem;
+            color: #FFECB3;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-highlight {
+            background: rgba(139, 90, 43, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #8B5A2B;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            section {
+                padding: 40px 20px;
+            }
+            
+            .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <header data-aos="fade-down" data-aos-duration="1000">
+            <div class="profile-container">
+                <img src="images/Imagen-perfil.jpg" alt="Thiago Nahuel Salva" class="profile-img" data-aos="zoom-in" data-aos-delay="300">
+                <h1>Nahuel Salva</h1>
+                <p class="tagline">Estudiante de Psicología | Integrando Tecnología y Comportamiento Humano</p>
+                <div class="education">
+                    <span class="material-icons" style="vertical-align: middle; margin-right: 5px;">school</span>
+                    Centro Educativo Santo Domingo (Orientación Informática) | Estudiante de Psicología
+                </div>
+                <a href="CV_NahuelSalva.pdf" download="CV_Nahuel_Salva.pdf" class="btn" data-aos="fade-up" data-aos-delay="500">
+                    <i class="material-icons">download</i> Descargar CV
+                </a>
+            </div>
+        </header>
+
+        <section data-aos="fade-right" data-aos-duration="800">
+            <h2>Habilidades Psicológicas y Sociales</h2>
+            <ul>
+                <li><i class="material-icons">groups</i> Excelente adaptación a grupos y trabajo en equipo</li>
+                <li><i class="material-icons">record_voice_over</i> Comunicación clara y efectiva</li>
+                <li><i class="material-icons">mood</i> Carisma y capacidad de generar confianza</li>
+                <li><i class="material-icons">hearing</i> Escucha activa y empatía</li>
+                <li><i class="material-icons">psychology</i> Análisis del comportamiento humano</li>
+                <li><i class="material-icons">diversity_3</i> Habilidades interpersonales desarrolladas</li>
+            </ul>
+        </section>
+
+        <section data-aos="fade-left" data-aos-duration="800">
+            <h2>Conocimientos Integrados</h2>
+            <div class="knowledge-grid">
+                <div class="knowledge-item" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="material-icons">psychology_alt</i>
+                    <h3>Psicología General</h3>
+                    <p>Fundamentos de psicología, teorías de la personalidad y procesos cognitivos</p>
+                </div>
+                <div class="knowledge-item" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="material-icons">computer</i>
+                    <h3>Tecnología e Informática</h3>
+                    <p>Formación en informática y desarrollo de proyectos tecnológicos</p>
+                </div>
+                <div class="knowledge-item" data-aos="zoom-in" data-aos-delay="600">
+                    <i class="material-icons">smart_toy</i>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Proyectos con IA aplicada, incluyendo sistemas de reconocimiento con cámaras</p>
+                </div>
+                <div class="knowledge-item" data-aos="zoom-in" data-aos-delay="800">
+                    <i class="material-icons">integration_instructions</i>
+                    <h3>Psicotecnología</h3>
+                    <p>Intersección entre psicología y tecnología para soluciones innovadoras</p>
+                </div>
+            </div>
+
+            <div class="project-highlight" data-aos="fade-up" data-aos-delay="400">
+                <h3><i class="material-icons">camera_alt</i> Proyecto Destacado: IA con Cámaras</h3>
+                <p>Desarrollo de un sistema de inteligencia artificial que utiliza cámaras para analizar comportamientos y patrones de movimiento, aplicando conceptos psicológicos para interpretar la conducta humana.</p>
+            </div>
+        </section>
+
+        <section data-aos="zoom-in" data-aos-duration="1000">
+            <h2>Visión Profesional</h2>
+            <div class="future-content">
+                <p>Como futuro psicólogo con formación tecnológica, busco integrar ambos campos para desarrollar soluciones innovadoras que mejoren la calidad de vida de las personas. Mi objetivo es especializarme en psicotecnología, explorando cómo la tecnología puede potenciar los procesos terapéuticos y de bienestar mental.</p>
+                <p>Me interesa especialmente el área de la inteligencia artificial aplicada a la psicología, creando herramientas que puedan asistir en diagnósticos, terapias y seguimiento de pacientes, siempre manteniendo el enfoque humanista que caracteriza a la psicología.</p>
+                <p>Aspiro a contribuir al desarrollo de tecnologías éticas y accesibles que democratizen el acceso a la salud mental, combinando mi carisma y habilidades sociales con mis conocimientos técnicos para generar un impacto positivo en la sociedad.</p>
+            </div>
+        </section>
+
+        <footer data-aos="fade-up">
+            <p>¿Interesado en colaborar o conocer más sobre mi trabajo?</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="material-icons">email</i>
+                    <span>nahuel.salva@ejemplo.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="material-icons">phone</i>
+                    <span>+54 351 123 4567</span>
+                </div>
+                <div class="contact-item">
+                    <i class="material-icons">location_on</i>
+                    <span>Córdoba Capital, Argentina</span>
+                </div>
+            </div>
+            <p style="margin-top: 20px;">&copy; 2025 - Integrando Psicología y Tecnología</p>
+        </footer>
+    </div>
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Inicializar partículas con colores acordes a psicología
+        particlesJS("particles-js", {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: "#8D6E63"
+                },
+                shape: {
+                    type: "circle",
+                    stroke: {
+                        width: 0,
+                        color: "#000000"
+                    }
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true
+                },
+                size: {
+                    value: 3,
+                    random: true
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#8D6E63",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "grab"
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 140,
+                        line_linked: {
+                            opacity: 1
+                        }
+                    },
+                    push: {
+                        particles_nb: 4
+                    }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+</body>
+</html>
